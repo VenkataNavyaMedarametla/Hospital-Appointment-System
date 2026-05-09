@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Staff Login | CarePoint Hospital</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="login-body">
+    <div class="login-container">
+        <div class="login-header">
+            <h2>Staff Secure Login</h2>
+            <p>Please enter your credentials to access the console.</p>
+        </div>
+        <form id="loginForm">
+            <div class="input-group">
+                <label>Username</label>
+                <input type="text" id="username" placeholder="Enter Admin ID" required>
+            </div>
+            <div class="input-group">
+                <label>Password</label>
+                <input type="password" id="password" placeholder="Enter Password" required>
+            </div>
+            <p id="errorMsg" class="error-msg">Invalid credentials. Please try again.</p>
+            <button type="submit" class="btn-submit">Login</button>
+        </form>
+        <a href="home.html" class="back-link">← Back to Home</a>
+    </div>
+
+    <script src="js/login.js"></script>
+</body>
+</html>
