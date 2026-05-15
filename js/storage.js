@@ -1,6 +1,5 @@
 const API_URL = 'http://localhost:3000/api/appointments';
 
-// 1. Fetch all appointments from MySQL
 async function getAppointments() {
     try {
         const response = await fetch(API_URL);
@@ -12,7 +11,6 @@ async function getAppointments() {
     }
 }
 
-// 2. Save a new appointment to MySQL
 async function saveAppointment(data) {
     try {
         const response = await fetch(API_URL, {
@@ -30,7 +28,6 @@ async function saveAppointment(data) {
     }
 }
 
-// 3. Update status in MySQL
 async function updateAppointmentStatus(id, newStatus) {
     try {
         await fetch(`${API_URL}/${id}`, {

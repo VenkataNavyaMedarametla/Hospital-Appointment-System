@@ -20,8 +20,6 @@
 
             <div class="accessibility-tools">
 
-                <!-- THEME BUTTON -->
-
                 <button
                     id="darkModeToggle"
                     class="tool-btn"
@@ -34,13 +32,10 @@
 
                 </button>
 
-                <!-- LANGUAGE -->
-
                 <select
                     id="langSelect"
                     class="tool-select"
                 >
-
                     <option value="en">
                         English
                     </option>
@@ -54,63 +49,46 @@
                     </option>
 
                 </select>
-
-                <!-- LOGOUT BUTTON -->
-
                 <button
                     onclick="logout()"
                     class="tool-btn"
                     title="Logout"
                 >
-
                     🚪 Logout
 
                 </button>
-
             </div>
-
         </div>
-
         <div class="admin-tools">
-
             <div class="tool-item">
-
                 <label data-i18n="label_status">
                     Status
                 </label>
-
                 <select
                     id="statusMainFilter"
                     class="admin-input"
                 >
-
                     <option
                         value="pending"
                         data-i18n="status_pending"
                     >
                         🟡 Pending
                     </option>
-
                     <option
                         value="confirmed"
                         data-i18n="status_confirmed"
                     >
                         🟢 Confirmed
                     </option>
-
                     <option
                         value="cancelled"
                         data-i18n="status_cancelled"
                     >
                         🔴 Cancelled
                     </option>
-
                 </select>
-
             </div>
-
             <div class="tool-item">
-
                 <label data-i18n="label_date">
                     Search by Date
                 </label>
@@ -120,24 +98,19 @@
                     id="dateSearch"
                     class="admin-input"
                 >
-
             </div>
 
             <div class="tool-item">
-
                 <label data-i18n="label_blood">
                     Search by Blood Group
                 </label>
-
                 <select
                     id="bloodFilter"
                     class="admin-input"
                 >
-
                     <option value="">
                         All Groups
                     </option>
-
                     <option value="A+">A+</option>
                     <option value="A-">A-</option>
                     <option value="B+">B+</option>
@@ -146,77 +119,47 @@
                     <option value="O-">O-</option>
                     <option value="AB+">AB+</option>
                     <option value="AB-">AB-</option>
-
                 </select>
-
-            </div>
-
         </div>
-
+        </div>
     </header>
-
     <main class="table-container">
-
         <table class="data-table">
-
             <thead>
-
                 <tr>
-
                     <th data-i18n="col_priority">
                         Priority
                     </th>
-
                     <th data-i18n="col_patient">
                         Patient Details
                     </th>
-
                     <th data-i18n="col_date">
                         Appt. Date
                     </th>
-
                     <th data-i18n="col_team">
                         Medical Team
                     </th>
-
                     <th data-i18n="col_address">
                         Address
                     </th>
-
                     <th data-i18n="col_action">
                         Action
                     </th>
-
                 </tr>
-
             </thead>
-
             <tbody id="appointmentTableBody">
-
             </tbody>
-
         </table>
-
     </main>
 
-    <!-- LOGOUT SCRIPT -->
-
     <script>
-
         function logout(){
-
             localStorage.clear();
-
             window.location.href =
-                "home.html";
-
+                "index.html";
         }
-
     </script>
-
     <script src="js/storage.js"></script>
-
     <script src="js/dashboard.js"></script>
-
 </body>
 </html>

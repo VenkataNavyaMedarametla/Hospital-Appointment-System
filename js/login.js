@@ -8,8 +8,6 @@ document.addEventListener('DOMContentLoaded', () => {
         const user = document.getElementById('username').value;
         const pass = document.getElementById('password').value;
 
-        // Hardcoded credentials for this project
-        // Username: admin, Password: admin123
         if (user === 'admin' && pass === 'admin123') {
             // Successful Login
             window.location.href = 'admin.html';

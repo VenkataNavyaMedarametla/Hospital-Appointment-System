@@ -1,7 +1,5 @@
 document.addEventListener('DOMContentLoaded', () => {
 
-    // ================= 1. MEDICAL DATA =================
-
     const medicalData = {
 
         "General Medicine": {
@@ -45,9 +43,6 @@ document.addEventListener('DOMContentLoaded', () => {
         }
 
     };
-
-    // ================= 2. DOM ELEMENTS =================
-
     const bookingForm =
         document.getElementById('bookingForm');
 
@@ -74,9 +69,6 @@ document.addEventListener('DOMContentLoaded', () => {
 
     const urgencyNotice =
         document.getElementById('urgencyNotice');
-
-    // ================= 3. AI SYMPTOMS =================
-
     const criticalKeywords = [
 
         "chest pain",
@@ -144,9 +136,6 @@ document.addEventListener('DOMContentLoaded', () => {
         );
 
     }
-
-    // ================= 4. DOCTOR AVAILABILITY =================
-
     const updateDoctorList = async () => {
 
         const dept =
@@ -263,8 +252,6 @@ document.addEventListener('DOMContentLoaded', () => {
 
     };
 
-    // ================= 5. BODY MAP =================
-
     bodyParts.forEach(part => {
 
         part.addEventListener('click', function () {
@@ -296,9 +283,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 block: 'center'
 
             });
-
         });
-
     });
 
     deptSelect.addEventListener(
@@ -310,8 +295,6 @@ document.addEventListener('DOMContentLoaded', () => {
         'change',
         updateDoctorList
     );
-
-    // ================= 6. GEOLOCATION =================
 
     const geoBtn =
         document.getElementById('geoBtn');
@@ -333,7 +316,6 @@ document.addEventListener('DOMContentLoaded', () => {
                 );
 
                 return;
-
             }
 
             if (geoStatus) {
@@ -387,64 +369,41 @@ document.addEventListener('DOMContentLoaded', () => {
                             "❌ Could not fetch address";
 
                     }
-
                 },
-
                 (error) => {
 
                     console.warn(error);
 
                     geoStatus.textContent =
                         "⚠️ Location access denied";
-
                 }
-
             );
-
         });
 
     }
-
-    // ================= 7. FORM SUBMIT =================
-
     bookingForm.addEventListener(
-
         'submit',
-
         async (e) => {
 
             e.preventDefault();
 
             const formData =
                 new FormData(bookingForm);
-
             const data =
                 Object.fromEntries(
                     formData.entries()
                 );
 
-            // VALIDATE DOCTOR
-
             if (
-
                 !data.doctor ||
-
                 data.doctor.includes("(FULL)")
-
             ) {
-
                 alert(
                     "Please select available doctor"
                 );
-
                 return;
-
             }
-
             try {
-
-                // DIRECT SAVE TO DATABASE
-
                 const response = await fetch(
 
                     'http://localhost:3000/api/appointments',
@@ -465,7 +424,6 @@ document.addEventListener('DOMContentLoaded', () => {
                     }
 
                 );
-
                 const result =
                     await response.json();
 
@@ -474,14 +432,11 @@ document.addEventListener('DOMContentLoaded', () => {
                     alert(
                         "Appointment booked successfully"
                     );
-
                     bookingForm.reset();
-
                     window.location.href =
-                        "home.html";
+                        "index.html";
 
                 }
-
                 else {
 
                     alert(
@@ -489,13 +444,9 @@ document.addEventListener('DOMContentLoaded', () => {
                         result.error ||
 
                         "Booking failed"
-
                     );
-
                 }
-
             }
-
             catch (error) {
 
                 console.error(error);
@@ -503,11 +454,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 alert(
                     "Server error"
                 );
-
             }
-
         }
-
     );
-
 });

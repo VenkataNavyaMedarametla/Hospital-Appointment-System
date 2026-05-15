@@ -1,5 +1,4 @@
 document.addEventListener('DOMContentLoaded', () => {
-    // Reusing the same data structure from booking.js for consistency
      const medicalData = {
         "Cardiology": ["Dr. Gupta | MBBS, MS, M.Ch (Cardio) | 15 Yrs Exp", "Dr. Iyer | MBBS, MD | 10 Yrs Exp"], 
         "Neurology":  ["Dr. Khan | MBBS, MD, DM (Neuro) | 20 Yrs Exp", "Dr. Singh | MBBS, MD | 9 Yrs Exp"], 
